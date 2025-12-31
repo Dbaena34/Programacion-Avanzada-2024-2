@@ -1,0 +1,117 @@
+#include <iostream>
+using namespace std;
+
+
+int main()
+{
+	int f, c;
+	cout << "digitar numero de filas y columnas" << endl;
+	cin >> f;
+	cin >> c;
+
+	int** matriz = new int* [f];
+	for (int i = 0; i < f; i++) {
+		matriz[i] = new int[c];
+	}
+}
+
+******************************************************************************************************************************************
+#include <iostream>
+using namespace std;
+
+
+int main()
+{
+	int f, c;
+	cout << "digitar numero de filas y columnas" << endl;
+	cin >> f;
+	cin >> c;
+
+	int** matriz = new int* [f];
+	for (int i = 0; i < f; i++) {
+		delete[] matriz[i];
+	}
+	delete[] matriz;
+}
+******************************************************************************************************************************************
+#include <iostream>
+using namespace std;
+
+
+int main()
+{
+	int f, c;
+	cout << "digitar numero de filas y columnas" << endl;
+	cin >> f;
+	cin >> c;
+
+	int** matriz = new int* [f];
+	for (int i = 0; i < f; i++) {
+		matriz[i] = new int[c];
+	}
+
+	for (int i = 0; i < f; i++) {
+		for (int j = 0; j < c; j++) {
+			matriz[i][j] = 0;
+			cout << matriz[i][j];
+		}
+		cout << endl;
+	}
+
+	for (int i = 0; i < f; i++) {
+		delete[] matriz[i];
+	}
+	delete[] matriz;
+	matriz = nullptr;
+	system("pause");
+	return 0;
+}
+*****************************************************************************************************************************************
+void imprimir_mat(int** mat,int f, int c);
+void imprimir_mat(int** mat, int f, int c) {
+	for (int i = 0; i < f; i++) {
+		for (int j = 0; j < c; j++) {
+			cout << setw(3) << mat[i][j];
+		}
+		cout << endl;
+	}
+}
+***************************************************************************************************************************************
+
+
+#include <iostream>
+using namespace std;
+#include<vector>
+
+int main()
+{
+	int dim = 5;
+	vector<int>vec(dim, 0);
+	//crear vector
+	for (int i = 0; i < vec.size(); i++) {
+		cout << vec[i] << " ";
+	}
+	cout << "\n ";
+	system("pause");
+	return 0;
+}
+
+// Clase_26_09_24.cpp : Este archivo contiene la función "main". La ejecución del programa comienza y termina ahí.
+//
+
+#include <iostream>
+using namespace std;
+#include<vector>
+
+int main()
+{
+	int dim = 5;
+	vector<int>vec(dim, 0);
+	//crear vector
+	for (int i = 0; i < vec.size(); i++) {
+		cout << vec[i] << " ";
+	}
+	cout << "\n ";
+	system("pause");
+	return 0;
+}

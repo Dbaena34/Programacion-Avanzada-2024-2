@@ -1,0 +1,349 @@
+#include <iostream>
+#include <string>
+#include<algorithm>
+
+using namespace std; // Espacio de nombres
+
+float vec[100], contG = 0, sumG = 0, contP = 0, sumP = 0, mayor=0, menor = 999, aux;
+string flag;
+int n = 0;
+
+int main(){
+
+    while (1){
+        //Leer notas
+            cout << "Ingresar nota " <<n+1<< ": " << endl;
+            cin >> vec[n];
+            if (vec[n] >= 3.0){  
+                contG = contG + 1;//Contador de ganadores 
+                sumG= sumG + vec[n];//Sumador de ganadores
+            }
+            else{
+                contP= contP + 1;//Contador de perdedores
+                sumP = sumP + vec[n];//Sumador de perdedores
+            }
+            n++;//Sumador de n
+
+            cout << "C: Continuar/ S: Salir" << endl;
+            getline(cin, flag); //getline(Guardar,¿Donde?) se debe a que se utilizan cadenas tipo string, string[][]{"Hola", "Mundo"}
+            transform(flag.begin(), flag.end(), flag.begin(),::tolower);//tolower Es para que todos los caracteres sean minusculas
+            // transform(flag.begin¿Desde Donde?(), flag.¿Hasta donde?end(), flag.begin(),::tolower); def transform(¿Desde donde?,¿Hasta donde?,¿Que hago?)
+            system("cls");
+
+            //Verifico el caracter para continuar o salir hasta que sea el correcto. 
+
+            while((flag != "c")&&(flag != "s")){
+                cout << "Opcion no valida" << endl;
+                cout << "C: Continuar/ S: Salir" << endl; 
+                getline(cin, flag);
+                transform(flag.begin(), flag.end(), flag.begin(),::tolower);
+                system("cls");
+            }
+            if(flag=="s"){
+                break;
+            }
+    }
+
+        //Condicional para los promedios
+        if (contG != 0 && contP != 0){
+            cout << "Promedio de los que ganaron: " << sumG / contG << endl;
+            cout << "Promedio de los que perdieron:" << sumP / contP << endl;
+        }
+        else{//Este else significa que los contadores no sumaron ninugna nota o por lo menos uno de ellos
+            cout << "Promedio de los que ganaron: " << '0' << endl;
+            cout << "Promedio de los que perdieron: " << '0' << endl;
+        }
+
+        // Filtro para la nota mas alta y mas baja.
+        for (int j = 0; j < n; j++){//Para este punto la n ya ha registrado un numero de datos n=0, si la n=1
+            if (vec[j] > mayor){ //El vector se recorre desde 0, como mayor = 0, 
+                mayor = vec[j];//mayor lo a declarar como 0
+                }
+            if (vec[j] < menor){
+                menor = vec[j];
+            }
+        }
+
+        cout << "la nota mas alta es: " << mayor << endl;
+        cout << "la nota mas baja es: " << menor <<< endl;
+        
+        // organizo las notas de la menor a la mayor 
+        for (int i = 0; i < n - 1; i++){
+
+            for (int j = i + 1; j < n; j++){
+                if (vec[j] < vec[i]){ //menor a mayor
+                    aux = vec[i];// Si el valor en la posicion j es menor al valor en la poscion i, el valor en la posicion i Pasa al auxiliar
+                    vec[i] = vec[j];
+                    vec[j]=aux;
+                }
+            }
+        }
+
+    //Se imprime vector
+        cout << "Vector organizado de manera ascendente " << endl;
+
+        for (int i = 0; i < n; i++){
+            cout << "Nota"<<i+1<< ":"<< vec[i] << endl;//Este ciclo for es para recorrer y mostrar el vector organizado
+        }
+        cout << endl;
+        system("pause");
+        return 0;
+
+        {
+
+}
+
+********************************************************************************************************************
+Este código realiza varias tareas relacionadas con la entrada de notas de estudiantes, y a continuación te doy una explicación detallada de cada parte del programa:
+
+### Explicación del Código
+
+1. **Variables Globales**:
+   - `vec[100]`: Un array para almacenar hasta 100 notas.
+   - `contG` y `contP`: Contadores para las notas de los que ganaron (mayores o iguales a 3.0) y perdieron (menores a 3.0).
+   - `sumG` y `sumP`: Sumadores para las notas de los ganadores y perdedores.
+   - `mayor` y `menor`: Variables para almacenar la nota más alta y más baja, respectivamente.
+   - `aux`: Variable auxiliar utilizada en la organización de las notas.
+   - `flag`: Variable para almacenar la opción del usuario (`c` para continuar o `s` para salir).
+   - `n`: Contador del número de notas ingresadas.
+
+2. **Bucle Principal (Entrada de Notas)**:
+   - **Entrada de Notas**: El programa solicita al usuario que ingrese una nota.
+   - **Clasificación de la Nota**:
+     - Si la nota es mayor o igual a 3.0, se considera que el estudiante ha ganado.
+     - Si es menor, se considera que ha perdido.
+   - **Actualización de Contadores y Sumadores**: Se incrementan los contadores y sumadores correspondientes según si la nota es de un ganador o perdedor.
+   - **Determinación de Continuidad**: El usuario puede decidir si continuar ingresando notas (`c`) o salir (`s`).
+   - **Validación de Opción**: Si el usuario ingresa un carácter diferente a `c` o `s`, el programa solicita una opción válida.
+
+3. **Cálculo de Promedios**:
+   - **Promedio de Ganadores y Perdedores**: Se calcula el promedio de las notas de los que ganaron y de los que perdieron, siempre que haya al menos una nota en cada grupo.
+
+4. **Determinación de Nota Máxima y Mínima**:
+   - Se recorre el array `vec` para encontrar la nota más alta (`mayor`) y la más baja (`menor`).
+
+5. **Organización de las Notas**:
+   - Se organiza el array `vec` en orden ascendente (de menor a mayor) utilizando un algoritmo de ordenamiento simple (similar al método de la burbuja).
+
+6. **Impresión del Resultado**:
+   - Se muestran el promedio de ganadores, el promedio de perdedores, la nota más alta, la nota más baja y la lista de notas en orden ascendente.
+
+### Notas Importantes
+
+- **Validación de Entrada**: El programa tiene una lógica para validar la opción de continuar o salir, lo que garantiza que se ingresen valores correctos.
+  
+- **Organización y Búsqueda**: El código busca la nota más alta y más baja manualmente, y organiza las notas usando un enfoque sencillo.
+
+- **Promedios**: El cálculo de promedios se realiza solo si hay al menos una nota en las categorías de ganadores y perdedores.
+
+### Mejoras Potenciales
+
+- **Optimización del Algoritmo de Organización**: El método utilizado para organizar las notas podría ser reemplazado por un algoritmo más eficiente, como `std::sort`.
+- **Validación de Entrada de Notas**: Podrías añadir validación para asegurarte de que las notas ingresadas estén dentro de un rango válido (por ejemplo, entre 0 y 5).
+- **Uso de Funciones**: Podrías modularizar el código dividiendo las diferentes partes del proceso (entrada de notas, cálculo de promedios, búsqueda de máximos/mínimos, etc.) en funciones separadas.
+
+Este algoritmo es bastante completo para manejar el flujo de entrada y procesamiento de notas, con buenas prácticas de manejo de entradas y salidas.
+
+
+**************************************************** Codigo Corregido ********************************************
+
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+float vec[100], contG = 0, sumG = 0, contP = 0, sumP = 0, mayor = 0, menor = 999, aux;
+string flag;
+int n = 0;
+
+int main() {
+
+    while (true) {
+        // Leer notas
+        cout << "Ingresar nota " << n + 1 << ": " << endl;
+        cin >> vec[n];
+        
+        // Ignorar el salto de línea sobrante del cin anterior
+        cin.ignore();
+
+        if (vec[n] >= 3.0) {  
+            contG++; // Contador de ganadores 
+            sumG += vec[n]; // Sumador de ganadores
+        } else {
+            contP++; // Contador de perdedores
+            sumP += vec[n]; // Sumador de perdedores
+        }
+        n++; // Incrementar el número de notas
+
+        cout << "C: Continuar/ S: Salir" << endl;
+        getline(cin, flag);
+
+        // Convertir a minúsculas para simplificar la comparación
+        transform(flag.begin(), flag.end(), flag.begin(), ::tolower);
+
+        // Verificar el carácter para continuar o salir
+        while (flag != "c" && flag != "s") {
+            cout << "Opcion no valida" << endl;
+            cout << "C: Continuar/ S: Salir" << endl;
+            getline(cin, flag);
+            transform(flag.begin(), flag.end(), flag.begin(), ::tolower);
+        }
+
+        if (flag == "s") {
+            break;
+        }
+    }
+
+    // Calcular y mostrar los promedios
+    if (contG != 0) {
+        cout << "Promedio de los que ganaron: " << sumG / contG << endl;
+    } else {
+        cout << "No hubo ganadores." << endl;
+    }
+
+    if (contP != 0) {
+        cout << "Promedio de los que perdieron: " << sumP / contP << endl;
+    } else {
+        cout << "No hubo perdedores." << endl;
+    }
+
+    // Filtro para la nota más alta y más baja
+    for (int j = 0; j < n; j++) {
+        if (vec[j] > mayor) {
+            mayor = vec[j];
+        }
+        if (vec[j] < menor) {
+            menor = vec[j];
+        }
+    }
+    cout <<endl;
+    cout << "La nota mas alta es: " << mayor << endl;
+    cout << "La nota mas baja es: " << menor << endl;
+
+    // Organizar las notas de menor a mayor
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (vec[j] < vec[i]) {
+                aux = vec[i];
+                vec[i] = vec[j];
+                vec[j] = aux;
+            }
+        }
+    }
+
+    // Imprimir el vector organizado
+    cout << "Vector organizado de manera ascendente: " << endl;
+    for (int i = 0; i < n; i++) {
+        cout << "Nota " << i + 1 << ": " << vec[i]<<endl;
+    }
+
+    return 0;
+}
+
+****************************************************************************************************************************************************************************************************************************************************
+
+#include <iostream>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+float vec[100], contG = 0, sumG = 0, contP = 0, sumP = 0, mayor = 0, menor = 999, aux;
+string flag;
+int n = 0;
+
+int main() {
+
+    while (true) {
+        // Leer notas
+        cout << "Ingresar nota " << n + 1 << ": " << endl;
+        cin >> vec[n];
+        
+        // Ignorar el salto de línea sobrante del cin anterior
+        cin.ignore();
+
+        if (vec[n] >= 3.0) {  
+            contG++; // Contador de ganadores 
+            sumG += vec[n]; // Sumador de ganadores
+        } else {
+            contP++; // Contador de perdedores
+            sumP += vec[n]; // Sumador de perdedores
+        }
+        n++; // Incrementar el número de notas
+
+        cout << "C: Continuar/ S: Salir" << endl;
+        getline(cin, flag);
+
+        // Convertir a minúsculas para simplificar la comparación
+        transform(flag.begin(), flag.end(), flag.begin(), ::tolower);
+
+        // Verificar el carácter para continuar o salir
+        while (flag != "c" && flag != "s") {
+            cout << "Opcion no valida" << endl;
+            cout << "C: Continuar/ S: Salir" << endl;
+            getline(cin, flag);
+            transform(flag.begin(), flag.end(), flag.begin(), ::tolower);
+        }
+
+        if (flag == "s") {
+            break;
+        }
+    }
+
+    // Calcular y mostrar los promedios
+    if (contG != 0) {
+        float promedioGanadores = sumG / contG;
+        cout << "Promedio de los que ganaron: " << promedioGanadores << endl;
+
+        // Identificar notas de ganadores que superan el promedio
+        cout << "Estudiantes con nota superior al promedio de ganadores:" << endl;
+        for (int i = 0; i < n; i++) {
+            if (vec[i] >= 3.0 && vec[i] > promedioGanadores) {
+                cout << "Estudiante " << i + 1 << " con nota: " << vec[i] << endl;
+            }
+        }
+
+    } else {
+        cout << "No hubo ganadores." << endl;
+    }
+
+    if (contP != 0) {
+        cout << "Promedio de los que perdieron: " << sumP / contP << endl;
+    } else {
+        cout << "No hubo perdedores." << endl;
+    }
+
+    // Filtro para la nota más alta y más baja
+    for (int j = 0; j < n; j++) {
+        if (vec[j] > mayor) {
+            mayor = vec[j];
+        }
+        if (vec[j] < menor) {
+            menor = vec[j];
+        }
+    }
+    cout <<endl;
+    cout << "La nota mas alta es: " << mayor << endl;
+    cout << "La nota mas baja es: " << menor << endl;
+
+    // Organizar las notas de menor a mayor
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (vec[j] < vec[i]) {
+                aux = vec[i];
+                vec[i] = vec[j];
+                vec[j] = aux;
+            }
+        }
+    }
+
+    // Imprimir el vector organizado
+    cout << "Vector organizado de manera ascendente: " << endl;
+    for (int i = 0; i < n; i++) {
+        cout << "Nota " << i + 1 << ": " << vec[i]<<endl;
+    }
+
+    return 0;
+}
+

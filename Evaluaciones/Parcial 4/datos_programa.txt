@@ -1,0 +1,3 @@
+Hector,AV 45-65,6007896,20
+Juliana,Diag 26,6015587,30
+Samuel,Av 56 f,5221327,18

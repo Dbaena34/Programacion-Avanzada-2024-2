@@ -1,0 +1,53 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+double operaciones(double n1, double n2, int opt);//Tipo de dato que retorna (Parametro)
+double operaciones(double n1, double n2, int opt) {
+	double aux = 0;
+
+	switch (opt) {
+	case 1: 
+		aux = n1 + n2;
+		break;
+	case 2:
+		aux =n1 - n2;
+		break;
+	case 3: 
+		aux = n1 * n2;
+		break;
+	case 4: 
+		aux = n1 / n2;
+	default:
+		cout << "Operacion no valida" << endl;
+		break;
+	}
+
+	return aux;
+}
+
+int msj_pp(void);
+int msj_pp(void){
+	int opt;
+	cout << setw(15) << "Menu" << endl;
+	cout << "1. Suma" << endl;
+	cout << "2. Suma" << endl;
+	cout << "3. Suma" << endl;
+	cout << "4. Suma" << endl;
+	cin >> opt;
+}
+
+int main() {
+	double n1,n2;
+	int opt;
+	
+	opt = msj_pp();
+	cout << "Por favor ingrese el valor de a" << endl;
+	cin >> n1;
+	cout << "Por favor ingrese el valor de b" << endl;
+	cin >> n2;
+
+	cout << "El resultado de la operacion es: " << operaciones(n1, n2, opt) << endl;
+
+	
+	return 0;
+}

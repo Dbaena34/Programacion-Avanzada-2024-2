@@ -1,0 +1,25 @@
+# Ejecutables
+*.exe
+
+# Configuración local
+.vscode/
+*.log
+# Visual Studio
+.vs/
+**/.vs/
+
+
+# Carpetas de compilación (en cualquier nivel)
+**/build/
+**/bin/
+**/output/
+Consulta/
+
+*.docx
+
+# Evaluaciones calificadas / comentadas (archivos específicos)
+Evaluaciones/Parcial_2_Programacion_Avanzada_19_09_24.txt
+Evaluaciones/Parcial 5/certificate.pdf
+Evaluaciones/Parcial 5/Parcial_5/Curso_100.png
+Evaluaciones/Parcial 5/Taller Evaluable MatLab - Arreglos, Fns y plot MatLab.pdf
+

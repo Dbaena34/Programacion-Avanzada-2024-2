@@ -1,0 +1,279 @@
+Taller_Parcial_3
+#include <iostream>
+using namespace std;
+
+struct Persona {
+    string nombre;
+    int edad;
+    float altura;
+};
+
+int main() {
+    // Declarar una variable de tipo 'Persona'
+    Persona persona1;
+    
+    // Asignar valores a los miembros de la estructura
+    persona1.nombre = "Juan";
+    persona1.edad = 30;
+    persona1.altura = 1.75;
+
+    // Imprimir los valores
+    cout << "Nombre: " << persona1.nombre << endl;
+    cout << "Edad: " << persona1.edad << endl;
+    cout << "Altura: " << persona1.altura << " metros" << endl;
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+struct Persona {
+    string nombre;
+    int edad;
+    float altura;
+};
+
+int main() {
+    // Declarar dos variables de tipo 'Persona'
+    Persona persona1;
+    Persona persona2;
+    
+    // Asignar valores a los miembros de la primera persona
+    persona1.nombre = "Juan";
+    persona1.edad = 30;
+    persona1.altura = 1.75;
+
+    // Asignar valores a los miembros de la segunda persona
+    persona2.nombre = "Ana";
+    persona2.edad = 25;
+    persona2.altura = 1.65;
+
+    // Imprimir los valores de la primera persona
+    cout << "Persona 1:" << endl;
+    cout << "Nombre: " << persona1.nombre << endl;
+    cout << "Edad: " << persona1.edad << endl;
+    cout << "Altura: " << persona1.altura << " metros" << endl;
+
+    // Imprimir los valores de la segunda persona
+    cout << "\nPersona 2:" << endl;
+    cout << "Nombre: " << persona2.nombre << endl;
+    cout << "Edad: " << persona2.edad << endl;
+    cout << "Altura: " << persona2.altura << " metros" << endl;
+
+    return 0;
+}
+
+Claro, aquí tienes un ejemplo que integra una estructura con condicionales y ciclos. Este programa permite ingresar los datos de varias personas y luego muestra solo las personas que tienen más de 18 años:
+
+#include <iostream>
+using namespace std;
+
+struct Persona {
+    string nombre;
+    int edad;
+    float altura;
+};
+
+int main() {
+    int cantidad;
+    
+    // Pedir la cantidad de personas
+    cout << "¿Cuántas personas deseas ingresar? ";
+    cin >> cantidad;
+
+    // Crear un arreglo de tipo 'Persona' para almacenar los datos
+    Persona personas[cantidad];
+
+    // Ciclo para ingresar los datos de cada persona
+    for (int i = 0; i < cantidad; i++) {
+        cout << "\nIngresando datos para la persona " << i + 1 << ":" << endl;
+        cout << "Nombre: ";
+        cin >> personas[i].nombre;
+        cout << "Edad: ";
+        cin >> personas[i].edad;
+        cout << "Altura (en metros): ";
+        cin >> personas[i].altura;
+    }
+
+    // Mostrar solo las personas que tienen más de 18 años
+    cout << "\nPersonas mayores de 18 años:\n";
+    for (int i = 0; i < cantidad; i++) {
+        if (personas[i].edad > 18) {
+            cout << "\nNombre: " << personas[i].nombre << endl;
+            cout << "Edad: " << personas[i].edad << endl;
+            cout << "Altura: " << personas[i].altura << " metros" << endl;
+        }
+    }
+
+    return 0;
+}
+
+Explicación:
+
+1. Estructura Persona: Define los atributos de una persona (nombre, edad, altura).
+
+2. Ciclo for: Utilizado para pedir los datos de un número de personas determinado por el usuario.
+
+3. Condicional if: Después de recoger los datos, otro ciclo recorre las personas ingresadas y solo muestra aquellas que tienen más de 18 años.
+#include <iostream>
+using namespace std;
+
+struct Persona {
+    string nombre;
+    int edad;
+    float altura;
+};
+
+int main() {
+    int cantidad;
+    
+    // Pedir la cantidad de personas
+    cout << "¿Cuántas personas deseas ingresar? ";
+    cin >> cantidad;
+
+    // Crear un arreglo de tipo 'Persona' para almacenar los datos
+    Persona personas[cantidad];
+
+    // Ciclo para ingresar los datos de cada persona
+    for (int i = 0; i < cantidad; i++) {
+        cout << "\nIngresando datos para la persona " << i + 1 << ":" << endl;
+        cout << "Nombre: ";
+        cin >> personas[i].nombre;
+        cout << "Edad: ";
+        cin >> personas[i].edad;
+        cout << "Altura (en metros): ";
+        cin >> personas[i].altura;
+    }
+
+    // Mostrar solo las personas que tienen más de 18 años
+    cout << "\nPersonas mayores de 18 años:\n";
+    for (int i = 0; i < cantidad; i++) {
+        if (personas[i].edad > 18) {
+            cout << "\nNombre: " << personas[i].nombre << endl;
+            cout << "Edad: " << personas[i].edad << endl;
+            cout << "Altura: " << personas[i].altura << " metros" << endl;
+        }
+    }
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+struct Persona {
+    string nombre;
+    int edad;
+    float altura;
+};
+
+// Función para ingresar los datos de una persona
+void ingresarDatos(Persona &p) {
+    cout << "Nombre: ";
+    cin >> p.nombre;
+    cout << "Edad: ";
+    cin >> p.edad;
+    cout << "Altura (en metros): ";
+    cin >> p.altura;
+}
+
+// Función para mostrar los datos de una persona
+void mostrarPersona(const Persona &p) {
+    cout << "\nNombre: " << p.nombre << endl;
+    cout << "Edad: " << p.edad << endl;
+    cout << "Altura: " << p.altura << " metros" << endl;
+}
+
+// Función para mostrar personas mayores de 18 años
+void mostrarMayoresDeEdad(const Persona personas[], int cantidad) {
+    cout << "\nPersonas mayores de 18 años:\n";
+    for (int i = 0; i < cantidad; i++) {
+        if (personas[i].edad > 18) {
+            mostrarPersona(personas[i]);
+        }
+    }
+}
+
+int main() {
+    int cantidad;
+
+    // Pedir la cantidad de personas
+    cout << "¿Cuántas personas deseas ingresar? ";
+    cin >> cantidad;
+
+    // Crear un arreglo de tipo 'Persona'
+    Persona personas[cantidad];
+
+    // Ingresar los datos de cada persona
+    for (int i = 0; i < cantidad; i++) {
+        cout << "\nIngresando datos para la persona " << i + 1 << ":" << endl;
+        ingresarDatos(personas[i]);
+    }
+
+    // Mostrar solo las personas que tienen más de 18 años
+    mostrarMayoresDeEdad(personas, cantidad);
+
+    return 0;
+}
+
+Matrices
+
+#include <iostream>
+using namespace std;
+
+struct Persona {
+    string nombre;
+    int edad;
+    float altura;
+};
+
+// Función para ingresar los datos de una persona
+void ingresarDatos(Persona &p) {
+    cout << "Nombre: ";
+    cin >> p.nombre;
+    cout << "Edad: ";
+    cin >> p.edad;
+    cout << "Altura (en metros): ";
+    cin >> p.altura;
+}
+
+// Función para mostrar los datos de una persona
+void mostrarPersona(const Persona &p) {
+    cout << "\nNombre: " << p.nombre << endl;
+    cout << "Edad: " << p.edad << endl;
+    cout << "Altura: " << p.altura << " metros" << endl;
+}
+
+// Función para mostrar personas mayores de 18 años
+void mostrarMayoresDeEdad(const Persona personas[][10], int cantidad) { // Cambiamos a matriz
+    cout << "\nPersonas mayores de 18 años:\n";
+    for (int i = 0; i < cantidad; i++) {
+        if (personas[i][0].edad > 18) { // Verificamos la edad en la primera columna
+            mostrarPersona(personas[i][0]); // Mostramos solo la primera persona de cada fila
+        }
+    }
+}
+
+int main() {
+    int cantidad;
+
+    // Pedir la cantidad de personas
+    cout << "¿Cuántas personas deseas ingresar? ";
+    cin >> cantidad;
+
+    // Crear una matriz de tipo 'Persona' (número de filas es 'cantidad' y 1 columna)
+    Persona personas[cantidad][1]; // Matriz con 'cantidad' filas y 1 columna
+
+    // Ingresar los datos de cada persona
+    for (int i = 0; i < cantidad; i++) {
+        cout << "\nIngresando datos para la persona " << i + 1 << ":" << endl;
+        ingresarDatos(personas[i][0]); // Llamamos a la función con la primera columna de cada fila
+    }
+
+    // Mostrar solo las personas que tienen más de 18 años
+    mostrarMayoresDeEdad(personas, cantidad);
+
+    return 0;
+}
+

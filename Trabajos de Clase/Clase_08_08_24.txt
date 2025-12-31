@@ -1,0 +1,52 @@
+/*
+Elaborar un algoritmo que como dato de entrada tenga el sueldo de un trabajador, aplicar un aumento del 17% si su
+sueldo es menor a 100
+*/
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    double salario = 0.0, salario_final = 0.0;
+    const double aumento = 0.17;
+    cout << "Digite su salario" << endl;
+    cin >> salario;
+    if (salario < 1000)
+    {
+        salario_final = salario + salario * aumento;
+    }
+    cout << "El Salario Final es: " << salario_final << endl;
+
+    system("Pause");
+    return 0;
+}
+
+/*
+Elaborar un algoritmo para leer la nota final de un estudiante. Mostrar por consola Gano, Puede habilitar o Perder
+*/
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+    double nota = 0.0;
+
+    cout << "Ingrese su nota:" << endl;
+        cin >> nota;
+
+        if (nota >= 3.0) {
+            cout << "Gano" << endl;
+        }
+        else if (nota >= 2.0) {
+            cout << "Puede habilitar" << endl;
+        }
+        else {
+            cout << "Perdio" << endl;
+        }
+    
+    system("Pause");
+    return 0;
+}
+

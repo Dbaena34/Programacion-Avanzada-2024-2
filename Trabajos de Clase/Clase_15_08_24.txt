@@ -1,0 +1,93 @@
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int x = 1, y = 10;
+    while (x <= 5 || y >= 5) {
+        cout << x + y << " " << x << " " << y << endl;
+        x = x + 1;
+        y = y - 2;
+    }
+    system("Pause");
+    return 0;
+    
+    
+}
+
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    double x = 0;
+    cout << "Digitar Dato entre 0 y 10" << endl;
+    cin >> x;
+    while (x < 0 || x>10) {
+        cout << "Digitar Dato entre 0 y 10" << endl;
+        cin >> x;
+    }
+    cout << "Dato Leido " << x << endl;
+    
+}
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int i = 1, j = 1;
+
+    while (i <= 3) {
+        j = 1;
+        while (j <= 10) {
+            cout << j << " ";
+            j++;
+        }
+        cout << endl;
+        i++;
+    }
+    
+}
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int x=0, y=0, op=0;
+    cout << "Ingrese el valor de x" << endl;
+    cin >> x;
+    cout << "Ingrese el valor de y" << endl;
+    cin >> y;
+
+    cout << "¿Que accion desea realizar?" << endl;
+    cout << "1. Suma" << endl;
+    cout << "2. Resta" << endl;
+    cout << "3.Multiplicacion" << endl;
+    cout << "4. Division" << endl;
+    cin >> op;
+
+    switch (op<=4)
+    {
+    case 1:
+        cout << x + y << endl;
+          break;
+    case 2:
+        cout << x - y << endl;
+          break;
+    case 3:
+        cout << x * y << endl;
+        break;
+    case 4: 
+        if (y != 0) {
+            cout << x / y << endl;
+        }
+        break;
+    default:
+        cout << "Valor invalido" << endl;
+        break;
+    }
+    
+}

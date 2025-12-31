@@ -1,0 +1,81 @@
+#include <iostream>
+using namespace std;
+int main()
+{
+    char data = 'r', * ip = nullptr;
+    ip = &data;
+    cout << *ip << endl;
+    *ip = 'a';
+    cout << data << endl;
+    
+    system("Pause");
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int* a = nullptr, * b = nullptr, a1 = 24, b1 = 54;
+
+    cout << "Variables" << endl;
+    cout <<a1<<" "<<b1<< endl;
+    system("pause");
+    cout << "Direccion de la variable" << endl;
+    cout << &a1 << " " << &b1 << endl;
+    system("pause");
+    cout << "Desreferencia de b" << endl;
+    cout << *b << endl;
+    cout << "Desrefencia de a" << endl;
+    cout << *a<< endl;
+    
+    system("Pause");
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int a[5] = { 1,2,3,4,5 };
+   int* pa = nullptr;
+
+   pa = a; //&a[0]
+   cout << "Direccion ceor del vector a" << endl;
+   cout << &a << endl;
+   cout << "\nDireccion 0 del puntero pa" << endl;
+   cout << pa << endl;
+
+   cout << "Contenido dir 0 del puntero pa" << endl;
+   cout << *pa << endl;
+
+   cout << "Direccion 1 del puntero pa" << endl;
+   cout << pa + 1 << endl;
+
+   cout << "Contenido dir 1 del puntero pa" << endl;
+   cout << *(pa + 1) << endl;
+   system("pause");
+   return 0;
+    system("Pause");
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int bufferSize=0;
+    cout << "Digitar la dimension del vector: "<<endl;
+    cin >> bufferSize;
+
+    int* buffer = new int[bufferSize];
+
+    for (int i = 0; i < bufferSize; i++) {
+        buffer[i] = 0;
+        cout << buffer[i] << " ";
+    }
+    system("pause");
+    return 0;
+}
+
+

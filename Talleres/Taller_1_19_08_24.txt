@@ -1,0 +1,540 @@
+/*
+1)  Realizar un algoritmo que reciba dos valores en a y b. Con un condicional analice las dos variables. 
+Si el valor de a es mayor que b, reasignar el valor de ‘a’ a ‘b’, y el de ‘b’ a ‘a’
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    double a = 0, b = 0;
+
+    cout << "Bienvenido" << endl;
+    cout << "Por favor ingrese un valor para 'a'" << endl;
+    cin >> a;
+    cout << "Por favor ingrese un valor para 'b'" << endl;
+    cin >> b;
+
+    if (a > b) {
+        double reasignacion = a;
+        a = b;
+        b = reasignacion;        
+    }
+
+    cout << "El valor de 'a' es: " << a << " y el valor de 'b' es: " << b << endl;
+
+    return 0;
+}
+
+
+/*
+2)  Realizar un algoritmo que con un condicional verifique si dos números ingresados por el teclado son 
+iguales si esto es verdadero mostrar por consola ‘son iguales’, si el primero es mayor que el segundo 
+mostrar “num 1 mayor que num 2” o de lo contrario “num 2 mayor que num 1”.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    double a = 0, b = 0;
+
+    cout << "Bienvenido" << endl;
+    cout << "Por favor ingrese un valor para 'a'" << endl;
+    cin >> a;
+    cout << "Por favor ingrese un valor para 'b'" << endl;
+    cin >> b;
+
+    if (a > b) {
+        cout << "El numero 'a' (" << a << ") es mayor al numero 'b' (" << b << ")" << endl;
+    } //Recordar que se debe cerrar cada condicional
+    else if (a < b) {
+        cout << "El numero 'b' (" << b << ") es mayor al numero 'a' (" << a << ")" << endl;
+    } 
+    else {
+        cout << "Los dos numeros son iguales" << endl;
+    }
+
+    return 0;
+}
+
+/*3)  Realizar un algoritmo para verificar si una letra ingresada por el usuario es una vocal 
+indiferentemente si es mayúscula o minúscula
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    char letra;
+
+    cout << "Ingrese una letra: ";
+    cin >> letra;
+
+    if (letra == 'a' || letra == 'A' ||
+        letra == 'e' || letra == 'E' ||
+        letra == 'i' || letra == 'I' ||
+        letra == 'o' || letra == 'O' ||
+        letra == 'u' || letra == 'U') {
+        cout << "La letra '" << letra << "' es una vocal." << endl;
+    } else {
+        cout << "La letra '" << letra << "' no es una vocal." << endl;
+    }
+
+    return 0;
+}
+
+/*
+4)  Realizar un algoritmo que reciba como entrada un número. Mostrar por consola el nombre del día de 
+la semana correspondiente al número ingresado usando un condicional múltiple.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numero;
+
+    cout << "Ingrese un número del 1 al 7: ";
+    cin >> numero;
+
+    if (numero == 1) {
+        cout << "El día correspondiente es Lunes" << endl;
+    } else if (numero == 2) {
+        cout << "El día correspondiente es Martes" << endl;
+    } else if (numero == 3) {
+        cout << "El día correspondiente es Miércoles" << endl;
+    } else if (numero == 4) {
+        cout << "El día correspondiente es Jueves" << endl;
+    } else if (numero == 5) {
+        cout << "El día correspondiente es Viernes" << endl;
+    } else if (numero == 6) {
+        cout << "El día correspondiente es Sábado" << endl;
+    } else if (numero == 7) {
+        cout << "El día correspondiente es Domingo" << endl;
+    } else {
+        cout << "Número inválido. Por favor, ingrese un número del 1 al 7." << endl;
+    }
+
+    return 0;
+}
+
+/*
+5)  Realizar un algoritmo que reciba como entrada un número. 
+Mostrar por consola el número de días del mes correspondiente al número ingresado usando un condicional múltiple.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int mes;
+
+    cout << "Ingrese un número del 1 al 12 correspondiente al mes: ";
+    cin >> mes;
+
+    if (mes == 1) {
+        cout << "Enero tiene 31 días." << endl;
+    } else if (mes == 2) {
+        cout << "Febrero tiene 28 o 29 días (en año bisiesto)." << endl;
+    } else if (mes == 3) {
+        cout << "Marzo tiene 31 días." << endl;
+    } else if (mes == 4) {
+        cout << "Abril tiene 30 días." << endl;
+    } else if (mes == 5) {
+        cout << "Mayo tiene 31 días." << endl;
+    } else if (mes == 6) {
+        cout << "Junio tiene 30 días." << endl;
+    } else if (mes == 7) {
+        cout << "Julio tiene 31 días." << endl;
+    } else if (mes == 8) {
+        cout << "Agosto tiene 31 días." << endl;
+    } else if (mes == 9) {
+        cout << "Septiembre tiene 30 días." << endl;
+    } else if (mes == 10) {
+        cout << "Octubre tiene 31 días." << endl;
+    } else if (mes == 11) {
+        cout << "Noviembre tiene 30 días." << endl;
+    } else if (mes == 12) {
+        cout << "Diciembre tiene 31 días." << endl;
+    } else {
+        cout << "Número inválido. Por favor, ingrese un número del 1 al 12." << endl;
+    }
+
+    return 0;
+}
+
+/*
+6)   Realizar un algoritmo que reciba la longitud de los tres lados de un triángulo y verifique si es 
+rectángulo, escaleno o isósceles.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    double lado1, lado2, lado3;
+
+    cout << "Ingrese la longitud del primer lado: ";
+    cin >> lado1;
+    cout << "Ingrese la longitud del segundo lado: ";
+    cin >> lado2;
+    cout << "Ingrese la longitud del tercer lado: ";
+    cin >> lado3;
+
+    if ((lado1 * lado1 == lado2 * lado2 + lado3 * lado3) ||
+        (lado2 * lado2 == lado1 * lado1 + lado3 * lado3) ||
+        (lado3 * lado3 == lado1 * lado1 + lado2 * lado2)) {
+        cout << "El triángulo es rectángulo." << endl;
+    }
+    else if (lado1 == lado2 || lado1 == lado3 || lado2 == lado3) {
+        cout << "El triángulo es isósceles." << endl;
+    }
+    else if (lado1 != lado2 && lado1 != lado3 && lado2 != lado3) {
+        cout << "El triángulo es escaleno." << endl;
+    }
+    else {
+        cout << "Los lados ingresados no forman un triángulo válido." << endl;
+    }
+
+    return 0;
+}
+
+/*
+7)   Realizar un algoritmo que dado los datos enteros P y Q, determinar si los mismos satisfacen la 
+siguiente expresión, mostrar por consola los numero que satisfacen la condición.
+𝑃 3 + 𝑄 4  − 2 ∗ 𝑃2   <  680
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int P, Q;
+
+    cout << "Ingrese el valor de P: ";
+    cin >> P;
+    cout << "Ingrese el valor de Q: ";
+    cin >> Q;
+
+    int resultado = (P * P * P) + (Q * Q * Q * Q) - (2 * P * P);
+
+    if (resultado < 680) {
+        cout << "Los numeros P = " << P << " y Q = " << Q << " satisfacen la condicion." << endl;
+    } else {
+        cout << "Los numeros P = " << P << " y Q = " << Q << " no satisfacen la condicion." << endl;
+    }
+
+    return 0;
+}
+
+/*
+8)   Realizar un algoritmo que reciba 3 número enteros. Evaluar la magnitud de los tres números y 
+mostrar por consola si estos fueron ingresados de manera creciente según el orden de entrada.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num1, num2, num3;
+
+    cout << "Ingrese el primer numero: ";
+    cin >> num1;
+    cout << "Ingrese el segundo numero: ";
+    cin >> num2;
+    cout << "Ingrese el tercer numero: ";
+    cin >> num3;
+
+     if (num1 < num2 && num2 < num3) {
+        cout << "Los numeros fueron ingresados en orden creciente." << endl;
+    } else {
+        cout << "Los numeros no fueron ingresados en orden creciente." << endl;
+    }
+
+    return 0;
+}
+
+/*
+9)   Realiza un programa que lea 2 números por teclado. Determinar Evaluar las siguientes condiciones y 
+mostrar por consola la condición que se cumple.
+•          Son números son iguales
+•          Son números son diferentes
+•          El primero es mayor que el segundo
+•          El segundo es mayor o igual que el primero
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int num1, num2;
+
+    cout << "Ingrese el primer numero: ";
+    cin >> num1;
+    cout << "Ingrese el segundo numero: ";
+    cin >> num2;
+
+      if (num1 == num2) {
+        cout << "Los numeros son iguales." << endl;
+    } else if (num1 != num2) {
+        cout << "Los numeros son diferentes." << endl;
+    }
+
+    if (num1 > num2) {
+        cout << "El primero es mayor que el segundo." << endl;
+    } else if (num2 >= num1) {
+        cout << "El segundo es mayor o igual que el primero." << endl;
+    }
+
+    return 0;
+}
+
+/*
+10)   Un almacén tiene una promoción: a todos los trajes que tienen un precio superior a $2500 se les aplicará 
+un descuento de 15 %, a todos los demás se les aplicará sólo 8 %. Realice un algoritmo para determinar 
+el precio final que debe pagar una persona por comprar n trajes y n prendas. Mostrar también de cuánto 
+fue el descuento que obtuvo en la compra.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    double precioTraje1, precioTraje2, precioTraje3;
+    double precioPrenda1, precioPrenda2, precioPrenda3;
+    double descuentoTraje1, descuentoTraje2, descuentoTraje3;
+    double descuentoPrenda1, descuentoPrenda2, descuentoPrenda3;
+    double totalTrajes = 0, totalPrendas = 0;
+    double descuentoTotalTrajes = 0, descuentoTotalPrendas = 0;
+    double precioFinal, descuentoTotal;
+
+    cout << "Ingrese el precio del traje 1: ";
+    cin >> precioTraje1;
+    cout << "Ingrese el precio del traje 2: ";
+    cin >> precioTraje2;
+    cout << "Ingrese el precio del traje 3: ";
+    cin >> precioTraje3;
+
+    if (precioTraje1 > 2500) {
+        descuentoTraje1 = precioTraje1 * 0.15;
+    } else {
+        descuentoTraje1 = precioTraje1 * 0.08;
+    }
+    totalTrajes += precioTraje1 - descuentoTraje1;
+    descuentoTotalTrajes += descuentoTraje1;
+
+    if (precioTraje2 > 2500) {
+        descuentoTraje2 = precioTraje2 * 0.15;
+    } else {
+        descuentoTraje2 = precioTraje2 * 0.08;
+    }
+    totalTrajes += precioTraje2 - descuentoTraje2;
+    descuentoTotalTrajes += descuentoTraje2;
+
+    if (precioTraje3 > 2500) {
+        descuentoTraje3 = precioTraje3 * 0.15;
+    } else {
+        descuentoTraje3 = precioTraje3 * 0.08;
+    }
+    totalTrajes += precioTraje3 - descuentoTraje3;
+    descuentoTotalTrajes += descuentoTraje3;
+
+    cout << "Ingrese el precio de la prenda 1: ";
+    cin >> precioPrenda1;
+    cout << "Ingrese el precio de la prenda 2: ";
+    cin >> precioPrenda2;
+    cout << "Ingrese el precio de la prenda 3: ";
+    cin >> precioPrenda3;
+
+    if (precioPrenda1 > 2500) {
+        descuentoPrenda1 = precioPrenda1 * 0.15;
+    } else {
+        descuentoPrenda1 = precioPrenda1 * 0.08;
+    }
+    totalPrendas += precioPrenda1 - descuentoPrenda1;
+    descuentoTotalPrendas += descuentoPrenda1;
+
+    if (precioPrenda2 > 2500) {
+        descuentoPrenda2 = precioPrenda2 * 0.15;
+    } else {
+        descuentoPrenda2 = precioPrenda2 * 0.08;
+    }
+    totalPrendas += precioPrenda2 - descuentoPrenda2;
+    descuentoTotalPrendas += descuentoPrenda2;
+
+    if (precioPrenda3 > 2500) {
+        descuentoPrenda3 = precioPrenda3 * 0.15;
+    } else {
+        descuentoPrenda3 = precioPrenda3 * 0.08;
+    }
+    totalPrendas += precioPrenda3 - descuentoPrenda3;
+    descuentoTotalPrendas += descuentoPrenda3;
+
+    precioFinal = totalTrajes + totalPrendas;
+    descuentoTotal = descuentoTotalTrajes + descuentoTotalPrendas;
+
+    cout << "El precio final a pagar es: $" << precioFinal << endl;
+    cout << "El descuento total obtenido es: $" << descuentoTotal << endl;
+
+    return 0;
+}
+
+/*
+11)     Realizar un algoritmo que permita validar una fecha del presente año. El algoritmo debe pedir al 
+usuario día, mes y año en el formato dd mm aa. Se debe verificar si la fecha es válida. Ejemplo de 
+fecha valida 31 01 24; ejemplo de fecha no válida 45 01 20. Utilizar condicionales compuestos o 
+múltiples.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int dia, mes, anio;
+    const int anioActual = 2024; // Año actual
+
+    cout << "Ingrese la fecha en formato dd mm aa: ";
+    cin >> dia >> mes >> anio;
+
+    if (anio != anioActual) {
+        cout << "El año ingresado no es el año actual." << endl;
+        return 1; // Salir del programa con código de error
+    }
+
+    // Verificar si el mes es válido
+    if (mes < 1 || mes > 12) {
+        cout << "Mes no valido." << endl;
+        return 1;
+    }
+
+    bool fechaValida = false;
+    switch (mes) {
+        case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+            fechaValida = (dia >= 1 && dia <= 31);
+            break;
+        case 4: case 6: case 9: case 11:
+            fechaValida = (dia >= 1 && dia <= 30);
+            break;
+        case 2:
+            fechaValida = (dia >= 1 && dia <= 28); // Febrero en un año no bisiesto
+            break;
+        default:
+            fechaValida = false; // Esto no debería ocurrir ya que los meses están validados antes
+            break;
+    }
+
+    if (fechaValida) {
+        cout << "La fecha es valida." << endl;
+    } else {
+        cout << "La fecha no es valida." << endl;
+    }
+
+    return 0;
+}
+
+/*
+12)     Realiza un algoritmo que lea dos números por teclado y permita elegir entre 3 opciones en un menú 
+(Usar el condicional múltiple):
+a)  Mostrar la suma de los dos números
+b)  Mostrar la resta de los dos números 
+c)  Mostrar la multiplicación de los dos números
+d)  En caso de no introducir una opción válida, el programa informará de que no es correcta.
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    double num1, num2;
+    int opcion;
+
+    cout << "Ingrese el primer numero: ";
+    cin >> num1;
+    cout << "Ingrese el segundo numero: ";
+    cin >> num2;
+
+    cout << "Elija una opción:" << endl;
+    cout << "1. Mostrar la suma de los dos numeros" << endl;
+    cout << "2. Mostrar la resta de los dos numeros" << endl;
+    cout << "3. Mostrar la multiplicación de los dos numeros" << endl;
+    cout << "Ingrese la opcion deseada (1, 2, o 3): ";
+    cin >> opcion;
+
+    if (opcion == 1) {
+        cout << "La suma de " << num1 << " y " << num2 << " es: " << (num1 + num2) << endl;
+    } else if (opcion == 2) {
+        cout << "La resta de " << num1 << " y " << num2 << " es: " << (num1 - num2) << endl;
+    } else if (opcion == 3) {
+        cout << "La multiplicacion de " << num1 << " y " << num2 << " es: " << (num1 * num2) << endl;
+    } else {
+        cout << "Opción no valida. Por favor, elija una opción entre 1 y 3." << endl;
+    }
+
+    return 0;
+}
+
+/*
+13)     El dueño de un estacionamiento requiere un algoritmo que le permita determinar cuánto debe cobrar 
+por el uso del estacionamiento a sus clientes. Las tarifas que se tienen son las siguientes:
+•        Las dos primeras horas a $5.00 c/u. 
+•        Las siguientes tres a $4.00 c/u. 
+•        Las cinco siguientes a $3.00 c/u. 
+•        Después de diez horas el costo por cada una es de dos pesos. 
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    double horasEstacionadas;
+    double costoTotal = 0.0;
+
+    cout << "Ingrese el número de horas estacionadas: ";
+    cin >> horasEstacionadas;
+
+    if (horasEstacionadas <= 2) {
+        costoTotal = horasEstacionadas * 5.0;
+    } else if (horasEstacionadas <= 5) {
+        costoTotal = 2 * 5.0 + (horasEstacionadas - 2) * 4.0;
+    } else if (horasEstacionadas <= 10) {
+        costoTotal = 2 * 5.0 + 3 * 4.0 + (horasEstacionadas - 5) * 3.0;
+    } else {
+        costoTotal = 2 * 5.0 + 3 * 4.0 + 5 * 3.0 + (horasEstacionadas - 10) * 2.0;
+    }
+
+    cout << "El costo total por " << horasEstacionadas << " horas es: $" << costoTotal << endl;
+
+    return 0;
+}
+
+/*
+14)      Los alumnos de una escuela desean realizar un viaje de estudios, pero requieren determinar cuánto les 
+costará el viaje y el pasaje de cada uno, considerando que las tarifas del autobús son las siguientes: si 
+son más de 100 alumnos, el costo es de $20; si son entre 50 y 100, $35; entre 20 y 49, $40, y si son 
+menos de 20 alumnos, $70 por cada uno. Realice el algoritmo para determinar el costo del pasaje de 
+cada alumno y el precio del viaje total. 
+*/
+#include <iostream>
+using namespace std;
+
+int main() {
+    int numeroAlumnos;
+    double costoPorAlumno;
+    double costoTotal;
+
+    cout << "Ingrese el numero de alumnos: ";
+    cin >> numeroAlumnos;
+
+    if (numeroAlumnos > 100) {
+        costoPorAlumno = 20.0;
+    } else if (numeroAlumnos >= 50 && numeroAlumnos <= 100) {
+        costoPorAlumno = 35.0;
+    } else if (numeroAlumnos >= 20 && numeroAlumnos < 50) {
+        costoPorAlumno = 40.0;
+    } else {
+        costoPorAlumno = 70.0;
+    }
+
+    costoTotal = numeroAlumnos * costoPorAlumno;
+
+    cout << "El costo por alumno es: $" << costoPorAlumno << endl;
+    cout << "El costo total del viaje es: $" << costoTotal << endl;
+
+    return 0;
+}
+
+
+
+
+
+
+
+

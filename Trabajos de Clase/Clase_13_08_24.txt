@@ -1,0 +1,64 @@
+#include <iostream>
+using namespace std;
+int main()
+{
+    int n1, n2, n3;
+    cout << "Ingrese el valor para a"<<endl;
+    cin >> n1;
+    cout << "Ingrese el valor para b" << endl;
+    cin >> n2;
+    cout << "Ingrese el valor para c" << endl;
+    cin >> n3;
+
+    if (n1 > n2 && n1 > 3) {
+        cout << n1 << "Es el mayor"<<endl;
+    }
+    else if (n2 > n1 && n2 > n3) {
+        cout << n2 << "Es el mayor" << endl;
+    }
+    else {
+        cout << n3 << "Es el mayor" << endl;
+        
+    }
+
+#include <iostream>
+using namespace std;
+int main(){
+int c = 0;
+for (int i = 0; i < 5; i++)
+{
+	c = c + 1;//Contador
+}
+cout << c << endl;
+c = 0;
+
+for (int i = 0; i < 5; i++) {
+	c = c + i;//Acumulador
+}
+cout << c << endl;
+c = 1;
+for (int i = 1; i < 5; i++) {
+	c = c * 1;//Acumulador (Productoria)
+}
+cout << c << endl;
+
+return 0;
+}
+
+
+#include <iostream>
+using namespace std;
+int main(){
+
+	double nota = 0.0;
+	int i, c, n=0;
+	cout << "Digitar numero de notas"<<endl;
+		cin >> n;
+		for (int i = 1; i <= n; i++) {
+			cout << "Digitar la nota" << endl;
+			cin >> nota;
+			if (nota >= 3.0) {
+				c++;
+			}
+	}
+}

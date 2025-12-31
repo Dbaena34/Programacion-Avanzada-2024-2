@@ -1,0 +1,714 @@
+En una hacienda hay un hato que se compone de 7 vacas. Diseñe un algoritmo que guarde en una estructura 
+de dimensión 7 la producción de leche diaria (en litros) de cada una de las vacas, durante una semana. 
+Además, el algoritmo debe calcular la producción total del hato en cada uno de los siete días, y el número 
+de la vaca que dio más leche en cada día.
+
+#include <iostream>
+using namespace std;
+
+// Definimos la estructura Vaca
+struct Vaca {
+    double produccion[7]; // Arreglo para la producción de leche de 7 días
+};
+
+// Función para encontrar la vaca que produjo más leche en un día específico
+int vacaMayorProduccionEnDia(Vaca hato[], int dia, int num_vacas) {
+    int vacaMayor = 0;
+    double maxLeche = hato[0].produccion[dia];
+    
+    for (int i = 1; i < num_vacas; i++) {
+        if (hato[i].produccion[dia] > maxLeche) {
+            maxLeche = hato[i].produccion[dia];
+            vacaMayor = i;
+        }
+    }
+    
+    return vacaMayor;
+}
+
+int main() {
+    const int num_vacas = 7;
+    const int num_dias = 7;
+    Vaca hato[num_vacas];
+    
+    // Ingresar la producción de leche diaria de cada vaca
+    for (int i = 0; i < num_vacas; i++) {
+        cout << "Ingresar la producción de leche para la vaca " << i + 1 << " en litros:" << endl;
+        for (int j = 0; j < num_dias; j++) {
+            cout << "Dia " << j + 1 << ": ";
+            cin >> hato[i].produccion[j];
+        }
+    }
+    
+    // Calcular la producción total del hato cada día y la vaca que más leche dio en cada día
+    for (int dia = 0; dia < num_dias; dia++) {
+        double produccionTotalDia = 0;
+        int vacaMayor = vacaMayorProduccionEnDia(hato, dia, num_vacas);
+        
+        for (int vaca = 0; vaca < num_vacas; vaca++) {
+            produccionTotalDia += hato[vaca].produccion[dia];
+        }
+        
+        cout << "\nDia " << dia + 1 << ":" << endl;
+        cout << "Producción total del hato: " << produccionTotalDia << " litros" << endl;
+        cout << "La vaca que más leche dio fue la vaca " << vacaMayor + 1 << " con " 
+             << hato[vacaMayor].produccion[dia] << " litros." << endl;
+    }
+
+    return 0;
+}
+
+
+El dueño de un restaurante entrevista a cinco clientes de su negocio y les pide que califiquen de 1 a 10 los 
+siguientes aspectos: (1 es pésimo y 10 es excelente)
+•        Atención de parte de los empleados 
+•        Calidad de la comida 
+•        Justicia del precio (¿el precio que pagó le parece justo?) 
+•        Ambiente (¿muebles cómodos?, ¿música adecuada?, ¿iluminación suficiente?, ¿decoración?, etc.) 
+Escriba un algoritmo que pida las calificaciones de los cinco clientes a cada uno de estos aspectos, y luego 
+escriba el promedio obtenido en cada uno de ellos. La lista debe aparecer ordenada del aspecto mejor 
+calificado al peor calificado.
+
+
+#include <iostream>
+#include <algorithm>
+using namespace std;
+
+// Estructura para almacenar las calificaciones
+struct Calificacion {
+    string aspecto;
+    double promedio;
+};
+
+// Función para calcular el promedio de las calificaciones de un aspecto
+double calcularPromedio(double calificaciones[], int num_clientes) {
+    double suma = 0;
+    for (int i = 0; i < num_clientes; i++) {
+        suma += calificaciones[i];
+    }
+    return suma / num_clientes;
+}
+
+// Función para comparar dos aspectos en función de su promedio (para ordenar)
+bool compararPromedios(Calificacion a, Calificacion b) {
+    return a.promedio > b.promedio;
+}
+
+int main() {
+    const int num_clientes = 5;
+    const int num_aspectos = 4;
+    string aspectos[num_aspectos] = {"Atención", "Calidad de la comida", "Justicia del precio", "Ambiente"};
+    
+    // Arreglos para almacenar las calificaciones de cada aspecto
+    double atencion[num_clientes], calidad_comida[num_clientes], justicia_precio[num_clientes], ambiente[num_clientes];
+
+    // Pedir calificaciones de los clientes para cada aspecto
+    for (int i = 0; i < num_clientes; i++) {
+        cout << "Cliente " << i + 1 << ":" << endl;
+        
+        cout << "Califique la atención de parte de los empleados (1-10): ";
+        cin >> atencion[i];
+        
+        cout << "Califique la calidad de la comida (1-10): ";
+        cin >> calidad_comida[i];
+        
+        cout << "Califique la justicia del precio (1-10): ";
+        cin >> justicia_precio[i];
+        
+        cout << "Califique el ambiente (1-10): ";
+        cin >> ambiente[i];
+    }
+
+    // Calcular los promedios de cada aspecto
+    Calificacion calificaciones[num_aspectos];
+    
+    calificaciones[0].aspecto = "Atención";
+    calificaciones[0].promedio = calcularPromedio(atencion, num_clientes);
+    
+    calificaciones[1].aspecto = "Calidad de la comida";
+    calificaciones[1].promedio = calcularPromedio(calidad_comida, num_clientes);
+    
+    calificaciones[2].aspecto = "Justicia del precio";
+    calificaciones[2].promedio = calcularPromedio(justicia_precio, num_clientes);
+    
+    calificaciones[3].aspecto = "Ambiente";
+    calificaciones[3].promedio = calcularPromedio(ambiente, num_clientes);
+
+    // Ordenar los aspectos de mejor a peor calificado
+    sort(calificaciones, calificaciones + num_aspectos, compararPromedios);
+
+    // Mostrar los resultados
+    cout << "\nAspectos ordenados del mejor calificado al peor calificado:\n";
+    for (int i = 0; i < num_aspectos; i++) {
+        cout << calificaciones[i].aspecto << ": " << calificaciones[i].promedio << endl;
+    }
+
+    return 0;
+}
+
+  El dueño de una disquera quiere administrar los datos de los Cd’s de sus artistas. Diseñe un algoritmo que 
+permita al dueño registrar la información de:
+•        Nombre del artista
+•        Nombre del álbum
+•        Numero de pistas
+•        Año de lanzamiento
+El algoritmo debe realizar búsqueda del cd por nombre de artista o álbum, sacar el promedio de pistas por 
+álbum, y finalmente mostrar la información del disco más vigente y el mas viejo.
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Estructura para almacenar la información de los CD's
+struct CD {
+    string artista;
+    string album;
+    int num_pistas;
+    int anio_lanzamiento;
+};
+
+// Función para buscar un CD por nombre de artista o álbum
+void buscarCD(CD cds[], int num_cds, string busqueda) {
+    bool encontrado = false;
+    for (int i = 0; i < num_cds; i++) {
+        if (cds[i].artista == busqueda || cds[i].album == busqueda) {
+            cout << "CD encontrado:\n";
+            cout << "Artista: " << cds[i].artista << endl;
+            cout << "Álbum: " << cds[i].album << endl;
+            cout << "Número de pistas: " << cds[i].num_pistas << endl;
+            cout << "Año de lanzamiento: " << cds[i].anio_lanzamiento << endl;
+            encontrado = true;
+            break;
+        }
+    }
+    if (!encontrado) {
+        cout << "CD no encontrado.\n";
+    }
+}
+
+// Función para calcular el promedio de pistas por álbum
+double promedioPistas(CD cds[], int num_cds) {
+    int total_pistas = 0;
+    for (int i = 0; i < num_cds; i++) {
+        total_pistas += cds[i].num_pistas;
+    }
+    return static_cast<double>(total_pistas) / num_cds;
+}
+
+// Función para encontrar el CD más nuevo y el más antiguo
+void encontrarExtremos(CD cds[], int num_cds) {
+    int mas_viejo = 0;
+    int mas_nuevo = 0;
+
+    for (int i = 1; i < num_cds; i++) {
+        if (cds[i].anio_lanzamiento < cds[mas_viejo].anio_lanzamiento) {
+            mas_viejo = i;
+        }
+        if (cds[i].anio_lanzamiento > cds[mas_nuevo].anio_lanzamiento) {
+            mas_nuevo = i;
+        }
+    }
+
+    cout << "\nCD más antiguo:\n";
+    cout << "Artista: " << cds[mas_viejo].artista << endl;
+    cout << "Álbum: " << cds[mas_viejo].album << endl;
+    cout << "Año de lanzamiento: " << cds[mas_viejo].anio_lanzamiento << endl;
+
+    cout << "\nCD más reciente:\n";
+    cout << "Artista: " << cds[mas_nuevo].artista << endl;
+    cout << "Álbum: " << cds[mas_nuevo].album << endl;
+    cout << "Año de lanzamiento: " << cds[mas_nuevo].anio_lanzamiento << endl;
+}
+
+int main() {
+    const int num_cds = 5;
+    CD cds[num_cds];
+
+    // Registrar la información de los CDs
+    for (int i = 0; i < num_cds; i++) {
+        cout << "Ingrese la información del CD " << i + 1 << ":\n";
+        cout << "Nombre del artista: ";
+        getline(cin, cds[i].artista);
+        cout << "Nombre del álbum: ";
+        getline(cin, cds[i].album);
+        cout << "Número de pistas: ";
+        cin >> cds[i].num_pistas;
+        cout << "Año de lanzamiento: ";
+        cin >> cds[i].anio_lanzamiento;
+        cin.ignore();  // Ignora el salto de línea restante para que no interfiera con getline
+        cout << endl;
+    }
+
+    // Buscar CD por nombre de artista o álbum
+    string busqueda;
+    cout << "Ingrese el nombre del artista o álbum a buscar: ";
+    getline(cin, busqueda);
+    buscarCD(cds, num_cds, busqueda);
+
+    // Calcular y mostrar el promedio de pistas por álbum
+    double promedio = promedioPistas(cds, num_cds);
+    cout << "\nPromedio de pistas por álbum: " << promedio << endl;
+
+    // Mostrar el CD más nuevo y el más antiguo
+    encontrarExtremos(cds, num_cds);
+
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+
+// Estructura para almacenar la información de los CD's
+struct CD {
+    char artista[50];       // Nombre del artista (arreglo de caracteres)
+    char album[50];         // Nombre del álbum (arreglo de caracteres)
+    int num_pistas;
+    int anio_lanzamiento;
+};
+
+// Función para buscar un CD por nombre de artista o álbum
+void buscarCD(CD cds[], int num_cds, const char* busqueda) {
+    bool encontrado = false;
+    for (int i = 0; i < num_cds; i++) {
+        if (strcmp(cds[i].artista, busqueda) == 0 || strcmp(cds[i].album, busqueda) == 0) {
+            cout << "CD encontrado:\n";
+            cout << "Artista: " << cds[i].artista << endl;
+            cout << "Álbum: " << cds[i].album << endl;
+            cout << "Número de pistas: " << cds[i].num_pistas << endl;
+            cout << "Año de lanzamiento: " << cds[i].anio_lanzamiento << endl;
+            encontrado = true;
+            break;
+        }
+    }
+    if (!encontrado) {
+        cout << "CD no encontrado.\n";
+    }
+}
+
+// Función para calcular el promedio de pistas por álbum
+double promedioPistas(CD cds[], int num_cds) {
+    int total_pistas = 0;
+    for (int i = 0; i < num_cds; i++) {
+        total_pistas += cds[i].num_pistas;
+    }
+    return static_cast<double>(total_pistas) / num_cds;
+}
+
+// Función para encontrar el CD más nuevo y el más antiguo
+void encontrarExtremos(CD cds[], int num_cds) {
+    int mas_viejo = 0;
+    int mas_nuevo = 0;
+
+    for (int i = 1; i < num_cds; i++) {
+        if (cds[i].anio_lanzamiento < cds[mas_viejo].anio_lanzamiento) {
+            mas_viejo = i;
+        }
+        if (cds[i].anio_lanzamiento > cds[mas_nuevo].anio_lanzamiento) {
+            mas_nuevo = i;
+        }
+    }
+
+    cout << "\nCD más antiguo:\n";
+    cout << "Artista: " << cds[mas_viejo].artista << endl;
+    cout << "Álbum: " << cds[mas_viejo].album << endl;
+    cout << "Año de lanzamiento: " << cds[mas_viejo].anio_lanzamiento << endl;
+
+    cout << "\nCD más reciente:\n";
+    cout << "Artista: " << cds[mas_nuevo].artista << endl;
+    cout << "Álbum: " << cds[mas_nuevo].album << endl;
+    cout << "Año de lanzamiento: " << cds[mas_nuevo].anio_lanzamiento << endl;
+}
+
+int main() {
+    const int num_cds = 5;
+    CD cds[num_cds];
+
+    // Registrar la información de los CDs
+    for (int i = 0; i < num_cds; i++) {
+        cout << "Ingrese la información del CD " << i + 1 << ":\n";
+        cout << "Nombre del artista: ";
+        cin.getline(cds[i].artista, 50);
+        cout << "Nombre del álbum: ";
+        cin.getline(cds[i].album, 50);
+        cout << "Número de pistas: ";
+        cin >> cds[i].num_pistas;
+        cout << "Año de lanzamiento: ";
+        cin >> cds[i].anio_lanzamiento;
+        cin.ignore();  // Ignora el salto de línea restante para que no interfiera con getline
+        cout << endl;
+    }
+
+    // Buscar CD por nombre de artista o álbum
+    char busqueda[50];
+    cout << "Ingrese el nombre del artista o álbum a buscar: ";
+    cin.getline(busqueda, 50);
+    buscarCD(cds, num_cds, busqueda);
+
+    // Calcular y mostrar el promedio de pistas por álbum
+    double promedio = promedioPistas(cds, num_cds);
+    cout << "\nPromedio de pistas por álbum: " << promedio << endl;
+
+    // Mostrar el CD más nuevo y el más antiguo
+    encontrarExtremos(cds, num_cds);
+
+    return 0;
+}
+
+
+4. Para un sistema de inspección por visión artificial se pretende diseñar un programa que permita guardar 
+datos de "imágenes" detectadas.  De cada imagen se debe guardar: nombre (texto), ancho en píxeles (por 
+ejemplo 2000), alto en píxeles (por ejemplo, 3000), tamaño en Kb (por ejemplo 145,6). El programa debe 
+ser capaz de almacenar hasta 100 imágenes. Se debe permitir realizar las siguientes opciones: ver todas 
+las fichas (número y nombre de cada imagen), saber cuál es la imagen más pesada. Inicializar la estructura 
+con datos cualquier para las 5 primeras imágenes.
+
+#include <iostream>
+using namespace std;
+
+// Estructura para almacenar los datos de las imágenes
+struct Imagen {
+    char nombre[50];
+    int ancho;
+    int alto;
+    float tamano; // Tamaño en Kb
+};
+
+// Función para mostrar todas las imágenes almacenadas
+void verFichas(Imagen imagenes[], int num_imagenes) {
+    for (int i = 0; i < num_imagenes; i++) {
+        cout << "Imagen " << i + 1 << ": " << imagenes[i].nombre << endl;
+    }
+}
+
+// Función para encontrar la imagen más pesada
+void imagenMasPesada(Imagen imagenes[], int num_imagenes) {
+    int indice_mas_pesada = 0;
+    for (int i = 1; i < num_imagenes; i++) {
+        if (imagenes[i].tamano > imagenes[indice_mas_pesada].tamano) {
+            indice_mas_pesada = i;
+        }
+    }
+    cout << "La imagen más pesada es: " << imagenes[indice_mas_pesada].nombre
+         << " con un tamaño de " << imagenes[indice_mas_pesada].tamano << " Kb" << endl;
+}
+
+int main() {
+    const int MAX_IMAGENES = 100;
+    Imagen imagenes[MAX_IMAGENES];
+
+    // Inicializar las primeras 5 imágenes con datos ficticios
+    Imagen iniciales[5] = {
+        {"imagen1.jpg", 2000, 3000, 145.6},
+        {"imagen2.png", 1920, 1080, 256.2},
+        {"imagen3.bmp", 1280, 720, 98.3},
+        {"imagen4.gif", 800, 600, 76.9},
+        {"imagen5.tiff", 4000, 6000, 512.5}
+    };
+
+    // Copiar las imágenes iniciales al arreglo de imágenes
+    for (int i = 0; i < 5; i++) {
+        imagenes[i] = iniciales[i];
+    }
+    
+    int num_imagenes = 5; // Comenzamos con 5 imágenes
+
+    int opcion;
+    do {
+        cout << "\nMenú de opciones:\n";
+        cout << "1. Ver todas las fichas (número y nombre de cada imagen)\n";
+        cout << "2. Ver cuál es la imagen más pesada\n";
+        cout << "3. Salir\n";
+        cout << "Ingrese su opción: ";
+        cin >> opcion;
+        cin.ignore(); // Limpiar el buffer para evitar problemas con getline
+
+        switch (opcion) {
+            case 1:
+                verFichas(imagenes, num_imagenes);
+                break;
+            case 2:
+                imagenMasPesada(imagenes, num_imagenes);
+                break;
+            case 3:
+                cout << "Saliendo del programa...\n";
+                break;
+            default:
+                cout << "Opción inválida. Intente nuevamente.\n";
+        }
+    } while (opcion != 3);
+
+    return 0;
+}
+
+5. Crear un programa que pueda almacenar datos de hasta 100 ficheros (archivos de ordenador). Para cada 
+fichero, debe guardar los siguientes datos: Nombre del fichero (max 40 letras), Tamaño (en KB, número 
+de 0 a 2.000.000.000). El programa mostrará un menú que permita al usuario las siguientes operaciones:
+1. Añadir datos de un nuevo fichero.
+2. Mostrar los nombres de todos los ficheros almacenados.
+3. Mostrar ficheros que sean de más de un cierto tamaño (por ejemplo, 2000 KB).
+4. Ver todos los datos de un cierto fichero (a partir de su nombre).
+5. Salir de la aplicación.
+
+#include <iostream>
+using namespace std;
+
+struct Fichero {
+    char nombre[41]; // Máximo 40 letras, más uno para el carácter nulo '\0'
+    unsigned long long tamano; // Tamaño en KB (0 a 2,000,000,000)
+};
+
+// Función para comparar dos cadenas manualmente
+bool compararCadenas(const char cadena1[], const char cadena2[]) {
+    int i = 0;
+    while (cadena1[i] != '\0' && cadena2[i] != '\0') {
+        if (cadena1[i] != cadena2[i]) {
+            return false;
+        }
+        i++;
+    }
+    return (cadena1[i] == '\0' && cadena2[i] == '\0');
+}
+
+// Función para añadir un nuevo fichero
+void anadirFichero(Fichero ficheros[], int &num_ficheros) {
+    if (num_ficheros >= 100) {
+        cout << "No se pueden añadir más ficheros. Capacidad máxima alcanzada." << endl;
+        return;
+    }
+    cout << "Ingrese el nombre del fichero (máximo 40 caracteres): ";
+    cin.ignore(); // Limpiar buffer
+    cin.getline(ficheros[num_ficheros].nombre, 41);
+    cout << "Ingrese el tamaño del fichero en KB: ";
+    cin >> ficheros[num_ficheros].tamano;
+    num_ficheros++;
+    cout << "Fichero añadido con éxito." << endl;
+}
+
+// Función para mostrar los nombres de todos los ficheros almacenados
+void mostrarNombresFicheros(Fichero ficheros[], int num_ficheros) {
+    if (num_ficheros == 0) {
+        cout << "No hay ficheros almacenados." << endl;
+        return;
+    }
+    cout << "Lista de ficheros almacenados:" << endl;
+    for (int i = 0; i < num_ficheros; i++) {
+        cout << i + 1 << ". " << ficheros[i].nombre << endl;
+    }
+}
+
+// Función para mostrar los ficheros que superan un cierto tamaño
+void mostrarFicherosPorTamano(Fichero ficheros[], int num_ficheros, unsigned long long tamano_minimo) {
+    bool encontrado = false;
+    for (int i = 0; i < num_ficheros; i++) {
+        if (ficheros[i].tamano > tamano_minimo) {
+            cout << "Fichero: " << ficheros[i].nombre << ", Tamaño: " << ficheros[i].tamano << " KB" << endl;
+            encontrado = true;
+        }
+    }
+    if (!encontrado) {
+        cout << "No se encontraron ficheros mayores de " << tamano_minimo << " KB." << endl;
+    }
+}
+
+// Función para mostrar todos los datos de un fichero dado su nombre
+void verDatosFichero(Fichero ficheros[], int num_ficheros, const char nombre_busqueda[]) {
+    bool encontrado = false;
+    for (int i = 0; i < num_ficheros; i++) {
+        if (compararCadenas(ficheros[i].nombre, nombre_busqueda)) {
+            cout << "Fichero encontrado:" << endl;
+            cout << "Nombre: " << ficheros[i].nombre << endl;
+            cout << "Tamaño: " << ficheros[i].tamano << " KB" << endl;
+            encontrado = true;
+            break;
+        }
+    }
+    if (!encontrado) {
+        cout << "Fichero con nombre '" << nombre_busqueda << "' no encontrado." << endl;
+    }
+}
+
+int main() {
+    const int MAX_FICHEROS = 100;
+    Fichero ficheros[MAX_FICHEROS];
+    int num_ficheros = 0; // Cantidad de ficheros almacenados
+
+    int opcion;
+    do {
+        cout << "\nMenú de opciones:\n";
+        cout << "1. Añadir datos de un nuevo fichero\n";
+        cout << "2. Mostrar los nombres de todos los ficheros almacenados\n";
+        cout << "3. Mostrar ficheros que sean de más de un cierto tamaño (en KB)\n";
+        cout << "4. Ver todos los datos de un cierto fichero (por nombre)\n";
+        cout << "5. Salir\n";
+        cout << "Seleccione una opción: ";
+        cin >> opcion;
+
+        switch (opcion) {
+            case 1:
+                anadirFichero(ficheros, num_ficheros);
+                break;
+            case 2:
+                mostrarNombresFicheros(ficheros, num_ficheros);
+                break;
+            case 3: {
+                unsigned long long tamano_minimo;
+                cout << "Ingrese el tamaño mínimo en KB para filtrar ficheros: ";
+                cin >> tamano_minimo;
+                mostrarFicherosPorTamano(ficheros, num_ficheros, tamano_minimo);
+                break;
+            }
+            case 4: {
+                char nombre_busqueda[41];
+                cout << "Ingrese el nombre del fichero que desea buscar: ";
+                cin.ignore(); // Limpiar buffer
+                cin.getline(nombre_busqueda, 41);
+                verDatosFichero(ficheros, num_ficheros, nombre_busqueda);
+                break;
+            }
+            case 5:
+                cout << "Saliendo del programa..." << endl;
+                break;
+            default:
+                cout << "Opción inválida. Intente nuevamente." << endl;
+        }
+    } while (opcion != 5);
+
+    return 0;
+}
+
+Realizar el proceso de almacenamiento de datos para N estudiantes. Crear funciones que realicen el siguiente 
+procedimiento:
+1.   Mostrar la lista de todos los nombres.
+2.   Mostrar los datos de los estudiantes cuyas cedulas terminen en dígitos pares.
+3. Mostrar la información de los estudiantes según el orden alfabético de la primera letra de la ciudad.
+4.   Salir del programa.
+
+#include <iostream>
+using namespace std;
+
+struct Direccion {
+    char pais[30];
+    char dpto[30];
+    char ciudad[30];
+    char barrio[30];
+};
+
+struct Estudiante {
+    char nombre[50];
+    char cedula[20];
+    Direccion direccion;
+};
+
+int longitud(const char* str) {
+    int len = 0;
+    while (str[len] != '\0') {
+        len++;
+    }
+    return len;
+}
+
+void copiarCadena(char* destino, const char* fuente) {
+    int i = 0;
+    while (fuente[i] != '\0') {
+        destino[i] = fuente[i];
+        i++;
+    }
+    destino[i] = '\0';
+}
+
+void mostrarNombres(Estudiante estudiantes[], int n) {
+    cout << "Lista de nombres de estudiantes:" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << i + 1 << ". " << estudiantes[i].nombre << endl;
+    }
+}
+
+void mostrarEstudiantesCedulasPares(Estudiante estudiantes[], int n) {
+    cout << "Estudiantes cuyas cédulas terminan en dígitos pares:" << endl;
+    for (int i = 0; i < n; i++) {
+        if ((estudiantes[i].cedula[longitud(estudiantes[i].cedula) - 1] - '0') % 2 == 0) {
+            cout << "Nombre: " << estudiantes[i].nombre << ", Cédula: " << estudiantes[i].cedula << endl;
+        }
+    }
+}
+
+int compararCiudades(const void* a, const void* b) {
+    Estudiante* estudianteA = (Estudiante*)a;
+    Estudiante* estudianteB = (Estudiante*)b;
+    return longitud(estudianteA->direccion.ciudad) - longitud(estudianteB->direccion.ciudad);
+}
+
+void mostrarEstudiantesOrdenadosPorCiudad(Estudiante estudiantes[], int n) {
+    // Utilizar un algoritmo de ordenamiento simple (burbuja) para ordenar
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (compararCiudades(&estudiantes[j], &estudiantes[j + 1]) > 0) {
+                Estudiante temp = estudiantes[j];
+                estudiantes[j] = estudiantes[j + 1];
+                estudiantes[j + 1] = temp;
+            }
+        }
+    }
+    
+    cout << "Información de estudiantes ordenados alfabéticamente por la ciudad:" << endl;
+    for (int i = 0; i < n; i++) {
+        cout << "Nombre: " << estudiantes[i].nombre << ", Cédula: " << estudiantes[i].cedula 
+             << ", Ciudad: " << estudiantes[i].direccion.ciudad << endl;
+    }
+}
+
+int main() {
+    int n;
+    cout << "Ingrese el número de estudiantes: ";
+    cin >> n;
+
+    Estudiante estudiantes[n];
+    for (int i = 0; i < n; i++) {
+        cout << "Ingrese el nombre del estudiante " << i + 1 << ": ";
+        cin.ignore(); // Limpiar el buffer
+        cin.getline(estudiantes[i].nombre, 50);
+        cout << "Ingrese la cédula del estudiante " << i + 1 << ": ";
+        cin >> estudiantes[i].cedula;
+        cout << "Ingrese el país: ";
+        cin.ignore(); // Limpiar el buffer
+        cin.getline(estudiantes[i].direccion.pais, 30);
+        cout << "Ingrese el departamento: ";
+        cin.getline(estudiantes[i].direccion.dpto, 30);
+        cout << "Ingrese la ciudad: ";
+        cin.getline(estudiantes[i].direccion.ciudad, 30);
+        cout << "Ingrese el barrio: ";
+        cin.getline(estudiantes[i].direccion.barrio, 30);
+    }
+
+    int opcion;
+    do {
+        cout << "\nMenú de opciones:\n";
+        cout << "1. Mostrar la lista de todos los nombres.\n";
+        cout << "2. Mostrar los datos de los estudiantes cuyas cédulas terminan en dígitos pares.\n";
+        cout << "3. Mostrar la información de los estudiantes según el orden alfabético de la ciudad.\n";
+        cout << "4. Salir del programa.\n";
+        cout << "Seleccione una opción: ";
+        cin >> opcion;
+
+        switch (opcion) {
+            case 1:
+                mostrarNombres(estudiantes, n);
+                break;
+            case 2:
+                mostrarEstudiantesCedulasPares(estudiantes, n);
+                break;
+            case 3:
+                mostrarEstudiantesOrdenadosPorCiudad(estudiantes, n);
+                break;
+            case 4:
+                cout << "Saliendo del programa..." << endl;
+                break;
+            default:
+                cout << "Opción inválida. Intente nuevamente." << endl;
+        }
+    } while (opcion != 4);
+
+    return 0;
+}
+
+

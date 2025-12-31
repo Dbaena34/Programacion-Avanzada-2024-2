@@ -1,0 +1,84 @@
+#include <iostream>
+#include <string>
+using namespace std;
+int main()
+{
+    int a[10] = {1,2,3,4,5,6,7,8,9,10};
+    int b[80] = {};
+    char msj[] = { 'h' ,'o', 'l', 'a', 'P', 'A', 'R', 'G', '6', '3', '-', '3' };
+    string msj1 = { "Hola PARG63-3" };
+    cout << "Hello World!\n";
+
+    return 0;
+}
+
+#include <iostream>
+#include <string>
+using namespace std;
+int main()
+{
+    int n = 0;
+    double arr[100]{};
+    cout << "Digitar numero de notas: " << endl;
+    cin >> n;
+    for (int i = 0; i < n; i++) {
+        cout << "Digite el valor de la nota" << i + 1 << " : " << endl;
+        cin >> arr[i];
+    }
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int v[5] = { 7,6,8,2,9 };
+    int n = 5, temp = 0;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (v[j] < v[i]) {
+                temp = v[i];
+                v[i] = v[j];
+                v[j] = temp;
+
+            }
+        }
+    }
+    for (int i = 0; i < n; i++) {
+        cout << v[i] << " ";
+    }
+    return 0;
+}
+
+#include <iostream>
+using namespace std;
+int main()
+{
+    int v[5] = { 7,6,8,2,9 };
+    int n = 5, mayor = 0, menor =9999, index_mayor, index_menor;
+    for (int i = 0; i < n - 1; i++) {
+        if (v[i] < menor) {
+            menor = v[i];
+            index_menor = i;
+        }
+        if (v[i] > mayor) {
+            mayor = v[i];
+            index_mayor = i;
+        }
+    }
+    cout << "El valor menor del vector es: " << menor << endl;
+    cout << "El valor mayor del vector es: " << mayor << endl;
+    system("pause");
+    return 0;
+
+}
+
+
+char colors[4][10] = { "Blue","Red","Yellow","Orange" };
+//Arreglo tipo char
+for (int = 0; i < 4; i++)
+    cout << colors[i] << endl;
+char colors3[] = { 'B','l','u','e', 'R','e','d', 'Y','e','l','l','o','w', 'O','r','a','n','g','e'};
+string colors2[4]{ "Blue", "Red","Yellow","Orange" };
+
+//Para cadena de caracteres es cin.getline(cin,nombre1);
